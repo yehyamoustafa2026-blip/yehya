@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Strata — Developer AI Workspace | Case Study</title>
+    <meta name="AdsBot-Google" content="noindex follow" />
+    <meta name="description" content="Strata — Architectural Reasoning & Codebase AI Workspace | Product Design Case Study by Yehya Moustafa">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" type="image/png" href="../assets/images/favicon.png" />
+
+    <!-- Font CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/css/plugins/aos.css">
+    <link rel="stylesheet" href="../assets/css/pages/home.css">
+
+    <!-- Strata Case Study Scoped Styles -->
+    <style>
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .strata-pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: #141416;
+            border: 1px solid #242429;
+            color: #F4F4F6;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .strata-pill-badge .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #3B82F6;
+        }
+
+        .strata-architecture-bar {
+            background: #141416;
+            border: 1px solid #242429;
+            border-radius: 14px;
+            padding: 22px 24px;
+        }
+
+        .strata-arch-step {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #F4F4F6;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .strata-arch-arrow {
+            color: #3B82F6;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            margin: 0 10px;
+        }
+
+        .strata-metric-card {
+            background: #141416;
+            border: 1px solid #242429;
+            border-radius: 14px;
+            padding: 22px;
+            height: 100%;
+        }
+
+        .strata-metric-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #F4F4F6;
+            line-height: 1.15;
+            margin-bottom: 6px;
+        }
+
+        .strata-metric-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #3B82F6;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .strata-token-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 12px;
+        }
+
+        .strata-token-card {
+            background: #141416;
+            border: 1px solid #242429;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .strata-swatch {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid #2E2E36;
+            flex-shrink: 0;
+        }
+
+        .strata-module-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #242429;
+        }
+
+        .strata-module-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #3B82F6;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .strata-screen-card {
+            background: #141416;
+            border: 1px solid #242429;
+            border-radius: 14px;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+            cursor: zoom-in;
+        }
+
+        .strata-screen-card:hover {
+            border-color: #3B82F6;
+            transform: translateY(-2px);
+        }
+
+        .strata-screen-media {
+            background: #0D0D0D;
+            border-bottom: 1px solid #242429;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .strata-screen-media img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .strata-screen-meta {
+            padding: 16px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .strata-screen-index {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: #3B82F6;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .strata-screen-title {
+            color: #F4F4F6;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 10px 0 6px;
+            line-height: 1.35;
+        }
+
+        .strata-screen-desc {
+            color: #8E8E98;
+            font-size: 14px;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        /* Fullscreen Lightbox Inspector */
+        .strata-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 9, 11, 0.94);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .strata-lightbox.is-open {
+            display: flex;
+        }
+
+        .strata-lightbox-inner {
+            max-width: 1280px;
+            width: 100%;
+            background: #141416;
+            border: 1px solid #242429;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .strata-lightbox-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            background: #111113;
+            border-bottom: 1px solid #242429;
+        }
+
+        .strata-lightbox-btn {
+            background: #1C1C20;
+            border: 1px solid #2A2A32;
+            color: #F4F4F6;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: border-color 0.15s ease;
+        }
+
+        .strata-lightbox-btn:hover {
+            border-color: #3B82F6;
+        }
+
+        .strata-lightbox-body {
+            background: #0D0D0D;
+            text-align: center;
+            max-height: 80vh;
+            overflow: auto;
+        }
+
+        .strata-lightbox-body img {
+            max-width: 100%;
+            max-height: 78vh;
+            width: auto;
+            height: auto;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="overflow-x-hidden">
+
+        <!-- Header Start -->
+        <header id="sticky-header" class="header bg-dark">
+            <div class="d-flex white-bg-header">
+                <div class="flex-1 d-flex align-items-center justify-content-between">
+                    <a href="../">
+                        <img src="../assets/images/logo/logo.png" alt="logo">
+                    </a>
+
+                    <a href="mailto:hello@yehya.site" class="d-flex align-items-center flex-wrap py-6px px-3 text-15 fw-bold leading-none mr-2 transition-all contact-link-warning">
+                        Let’s Talk
+                        <span class="d-inline-block ml-3 animate-arrow-up">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 17L17 7" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M7 7H17V17" stroke="currentColor" stroke-opacity="0.9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="flex-none">
+                    <button id="offcanvas-toggle" class="border-0 bg-black d-flex align-align-items-center flex-wrap justify-content-center py-7 px-38" data-bs-toggle="offcanvas" data-bs-target="#offcanvas" aria-controls="offcanvas">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="8" width="18" height="2" fill="white" />
+                            <rect x="3" y="14" width="18" height="2" fill="white" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Offcanvas Menu Start -->
+        <div id="offcanvas" class="offcanvas offcanvas-end bg-dark d-flex flex-wrap flex-column justify-content-between">
+            <div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center offcanvas-header">
+                    <a href="../">
+                        <img src="../assets/images/logo/offcanvas-logo.png" alt="logo">
+                    </a>
+                    <button id="offcanvas-close" class="offcanvas-close bg-primary border-0" data-bs-dismiss="offcanvas" aria-label="Close">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M19.2803 4.71967C19.5732 5.01256 19.5732 5.48744 19.2803 5.78033L5.78033 19.2803C5.48744 19.5732 5.01256 19.5732 4.71967 19.2803C4.42678 18.9874 4.42678 18.5126 4.71967 18.2197L18.2197 4.71967C18.5126 4.42678 18.9874 4.42678 19.2803 4.71967Z" fill="white" />
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M4.71967 4.71967C5.01256 4.42678 5.48744 4.42678 5.78033 4.71967L19.2803 18.2197C19.5732 18.5126 19.5732 18.9874 19.2803 19.2803C18.9874 19.5732 18.5126 19.5732 18.2197 19.2803L4.71967 5.78033C4.42678 5.48744 4.42678 5.01256 4.71967 4.71967Z" fill="white" />
+                        </svg>
+                    </button>
+                </div>
+
+                <nav class="offcanvas-nav d-flex flex-wrap flex-column justify-content-between">
+                    <ul class="offcanvas-menu p-0 list-unstyled">
+                        <li class="offcanvas-menu-item">
+                            <a href="../" class="text-white text-xl fw-bold leading-none d-flex align-items-center justify-content-between offcanvas-menu-link">
+                                All Projects <span class="d-inline-block animate-arrow-up">↗</span>
+                            </a>
+                        </li>
+                        <li class="offcanvas-menu-item">
+                            <a href="../OEG/" class="text-white text-xl fw-bold leading-none d-flex align-items-center justify-content-between offcanvas-menu-link">
+                                01 / OEG <span class="d-inline-block animate-arrow-up">↗</span>
+                            </a>
+                        </li>
+                        <li class="offcanvas-menu-item">
+                            <a href="../hereyougo/" class="text-white text-xl fw-bold leading-none d-flex align-items-center justify-content-between offcanvas-menu-link">
+                                02 / Hereyougo <span class="d-inline-block animate-arrow-up">↗</span>
+                            </a>
+                        </li>
+                        <li class="offcanvas-menu-item">
+                            <a href="../upsite/" class="text-white text-xl fw-bold leading-none d-flex align-items-center justify-content-between offcanvas-menu-link">
+                                03 / Upsite <span class="d-inline-block animate-arrow-up">↗</span>
+                            </a>
+                        </li>
+                        <li class="offcanvas-menu-item">
+                            <a href="../strata/" class="text-white text-xl fw-bold leading-none d-flex align-items-center justify-content-between offcanvas-menu-link">
+                                04 / Strata <span class="d-inline-block animate-arrow-up">↗</span>
+                            </a>
+                        </li>
+                        <li class="offcanvas-menu-item">
+                            <a href="../assets/docs/Yehya_Moustafa_Resume.pdf" download="Yehya_Moustafa_Resume.pdf" target="_blank" class="text-white text-xl fw-bold leading-none d-flex align-items-center justify-content-between offcanvas-menu-link">
+                                Download Resume <span class="d-inline-block animate-arrow-up">↓</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        <!-- Offcanvas Menu End -->
+
+        <!-- Hero Section Start -->
+        <section class="bg-secondary pt-20" style="background: #dfeaff !important;">
+            <div class="max-w-1075 mx-auto banner-contents" data-aos="flip-down" data-aos-delay="300">
+                <div class="row pb-12">
+                    <div class="col-12 col-lg-6 mb-10">
+                        <ul class="d-flex flex-wrap text-sm fw-normal font-Inter leading-tight p-0 list-unstyled m-0">
+                            <li class="blog-meta-item">
+                                <span>AI Developer Tooling</span>
+                            </li>
+                            <li class="blog-meta-item">
+                                <span>0 → 1 Desktop Web App</span>
+                            </li>
+                        </ul>
+
+                        <h4 class="text-dark fw-bold font-Syne leading-snug banner-title">
+                            Strata — Architectural Reasoning &amp; Codebase AI Workspace
+                        </h4>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <ul class="d-flex flex-wrap gap-y-6 gy-lg-0 clients-info">
+                            <li class="d-flex flex-wrap flex-column gap-2 clients-info-item">
+                                <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Project Type</span>
+                                <h2 class="text-dark text-15 fw-bold font-sans leading-none">0 → 1 Product Concept</h2>
+                            </li>
+                            <li class="d-flex flex-wrap flex-column gap-2 clients-info-item">
+                                <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Role</span>
+                                <h4 class="text-dark text-15 fw-bold font-sans leading-none">Senior Product Designer</h4>
+                            </li>
+                            <li class="d-flex flex-wrap flex-column gap-2 clients-info-item">
+                                <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Platform</span>
+                                <h4 class="text-dark text-15 fw-bold font-sans leading-none">Desktop Web &amp; React Prototype</h4>
+                            </li>
+                            <li class="d-flex flex-wrap flex-column gap-2 clients-info-item">
+                                <span class="clients-info-text text-sm fw-normal font-Inter leading-tight">Deliverables</span>
+                                <h4 class="text-dark text-15 fw-bold font-sans leading-none">14 Core Flows · Design System</h4>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Main Hero Banner -->
+                <div class="row mb-12">
+                    <div class="col-12">
+                        <img class="w-full rounded-20" src="../assets/images/blog-details/strataban.png" alt="Strata AI Coding Workspace Overview">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Hero Section End -->
+
+        <!-- Case Study Details Section Start -->
+        <section class="bg-dark dark-paragraph pb-120 project-details-section">
+            <div class="max-w-1075 mx-auto banner-contents">
+                <div class="grid grid-cols-1">
+
+                    <!-- 1. Product Vision -->
+                    <h3 class="text-white text-32 fw-bold font-Syne leading-10 mb-4">1. Product Overview &amp; Vision</h3>
+                    <p class="paragraph mb-8">
+                        <strong>Strata</strong> is a developer-focused AI workspace engineered for multi-repository architectural reasoning, root-cause debugging, and deterministic code generation. While general-purpose conversational assistants trap complex engineering tasks inside a single scrolling text column, Strata pairs conversational reasoning with a dedicated split-screen unified diff inspector, explicit file/terminal context controls, and keyboard-first navigation inspired by high-velocity tools like Linear and Raycast.
+                    </p>
+
+                    <!-- 2. My Role -->
+                    <h3 class="text-white text-32 fw-bold font-Syne leading-10 mb-4">2. My Role &amp; Scope</h3>
+                    <p class="paragraph mb-8">
+                        <strong>Senior Product Designer (Brand, Systems Architecture &amp; Interactive Prototyping)</strong> — I led the end-to-end product definition from initial problem framing to an interactive React + TypeScript prototype. My scope covered brand identity creation, multi-state AI interaction architecture, a dark-mode semantic token system, 14 production-ready desktop screens, and front-end state parity (`Inter` + `JetBrains Mono`).
+                    </p>
+
+                    <!-- 3. Problem Statement -->
+                    <h3 class="text-white text-32 fw-bold font-Syne leading-10 mb-4">3. The Core UX Problem with Conversational Coding AI</h3>
+                    <p class="paragraph mb-4">
+                        Conversational AI interfaces look deceptively simple on the surface—90% of usage happens around a single prompt bar—yet senior engineers hit severe workflow bottlenecks when applying consumer chat UIs to production codebases:
+                    </p>
+                    <ul class="list-unstyled text-white text-lg mb-8 ps-0">
+                        <li class="mb-3">
+                            <span class="strata-pill-badge me-2"><span class="dot"></span>01 · Linear Thread Bottleneck</span>
+                            Multi-file code changes get buried inside long markdown chat bubbles, forcing repetitive scrolling and error-prone copy-pasting between browser tabs and local IDEs.
+                        </li>
+                        <li class="mb-3">
+                            <span class="strata-pill-badge me-2"><span class="dot"></span>02 · Opaque Context Boundaries</span>
+                            Engineers hesitate to trust AI patches when they cannot see which repositories, files, or terminal stack traces are actively scoped—or inspect how the model traced dependencies.
+                        </li>
+                        <li class="mb-2">
+                            <span class="strata-pill-badge me-2"><span class="dot"></span>03 · Mouse-Heavy Interaction Tax</span>
+                            Nested settings menus and click-heavy attachment flows break keyboard flow state for developers accustomed to slash commands and global command palettes.
+                        </li>
+                    </ul>
+
+                    <!-- 4. Design Principles & Research Insights -->
+                    <h3 class="text-white text-32 fw-bold font-Syne leading-10 mb-4">4. Product Strategy &amp; UX Principles</h3>
+                    <p class="paragraph mb-8">
+                        Auditing modern AI coding workflows (Claude, ChatGPT Canvas, Cursor, and CLI agents) surfaced a clear design mandate: <strong>treat reasoning and code inspection as parallel surfaces, not sequential chat messages.</strong> Every screen in Strata is governed by three non-negotiable principles: <em>Visible Context Scope</em> (explicit `@file`, repo, and `>_ terminal` pills), <em>Zero Decorative Noise</em> (`1px` hairline elevation with zero neon glows or drop shadows), and <em>Sub-Second Keyboard Reachability</em> (`⌘K`, `@`, and `/`).
+                    </p>
+
+                    <!-- 5. Information Architecture -->
+                    <h3 class="text-white text-32 fw-bold font-Syne leading-10 mb-4">5. Interaction &amp; State Architecture</h3>
+                    <p class="paragraph mb-6">
+                        Rather than multiplying disconnected pages, I architected Strata around a <code>56px</code> persistent icon rail and a state-driven workspace that transitions cleanly from focused prompt composition to split-pane diff verification:
+                    </p>
+                    <div class="strata-architecture-bar mb-10 text-center">
+                        <span class="strata-arch-step">01. Scope Context (@Files / Terminal)</span>
+                        <span class="strata-arch-arrow">➔</span>
+                        <span class="strata-arch-step">02. Select Reasoning Tier</span>
+                        <span class="strata-arch-arrow">➔</span>
+                        <span class="strata-arch-step">03. Trace Dependency Log</span>
+                        <span class="strata-arch-arrow">➔</span>
+                        <span class="strata-arch-step">04. Inspect &amp; Apply Unified Diff</span>
+                    </div>
+
+                    <!-- 6. Brand & Design System Foundations -->
+                    <h3 class="text-white text-32 fw-bold font-Syne leading-10 mb-4">6. Brand Identity &amp; Dark-Mode Token System</h3>
+                    <p class="paragraph mb-6">
+                        The custom <strong>Strata</strong> emblem—three offset architectural layers topped by an electric blue stratum—directly reflects software stack reasoning. Instead of relying on heavy shadows or glassmorphism, depth is achieved strictly through a 4-tier luminance ramp and crisp <code>1px</code> borders calibrated for WCAG AA contrast during extended dark-room coding sessions:
+                    </p>
+
+                    <!-- Live Token Swatches -->
+                    <div class="strata-token-grid mb-8">
+                        <div class="strata-token-card">
+                            <span class="strata-swatch" style="background: #0D0D0D;"></span>
+                            <div>
+                                <div class="text-white fw-bold text-sm">Canvas Base</div>
+                                <div class="font-mono-code text-xs" style="color: #8E8E98;">#0D0D0D · bg.canvas</div>
+                            </div>
+                        </div>
+                        <div class="strata-token-card">
+                            <span class="strata-swatch" style="background: #111113;"></span>
+                            <div>
+                                <div class="text-white fw-bold text-sm">Recessed Rail &amp; Diff</div>
+                                <div class="font-mono-code text-xs" style="color: #8E8E98;">#111113 · bg.recessed</div>
+                            </div>
+                        </div>
+                        <div class="strata-token-card">
+                            <span class="strata-swatch" style="background: #141416;"></span>
+                            <div>
+                                <div class="text-white fw-bold text-sm">Elevated Surface</div>
+                                <div class="font-mono-code text-xs" style="color: #8E8E98;">#141416 · bg.surface</div>
+                            </div>
+                        </div>
+                        <div class="strata-token-card">
+                            <span class="strata-swatch" style="background: #242429;"></span>
+                            <div>
+                                <div class="text-white fw-bold text-sm">Hairline Border</div>
+                                <div class="font-mono-code text-xs" style="color: #8E8E98;">#242429 · border.subtle</div>
+                            </div>
+                        </div>
+                        <div class="strata-token-card">
+                            <span class="strata-swatch" style="background: #3B82F6;"></span>
+                            <div>
+                                <div class="text-white fw-bold text-sm">Electric Stratum</div>
+                                <div class="font-mono-code text-xs" style="color: #8E8E98;">#3B82F6 · accent.primary</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Two Image Cards (Brand Mark & Design System Spec Sheet) -->
+                <div class="row gy-6 mb-12">
+                    <div class="col-12 col-sm-5">
+                        <img class="w-100 h-100 rounded-20" src="../assets/images/blog-details/stratapost1.png" alt="Strata Geometric Brand Identity & Typography">
+                    </div>
+                    <div class="col-12 col-sm-7">
+                        <img class="w-100 h-100 rounded-20" src="../assets/images/blog-details/stratapost2.png" alt="Strata Dark Mode UI Tokens & Component Library">
+                    </div>
+                </div>
+
+                <!-- 7. Complete 14-Screen Product Showcase -->
+                <div class="grid grid-cols-1">
+                    <h3 class="text-white text-32 fw-bold font-Syne leading-10 mb-4">7. Product Architecture — 14 Core Screens</h3>
+                    <p class="paragraph mb-8">
+                        Because conversational products succeed or fail on state transitions and edge cases, I designed and prototyped <strong>14 interconnected desktop screens</strong> (`1440×900`) spanning the complete engineering loop—from initial prompt scoping to multi-file diff application and repository indexing. <em>Click any screen below to inspect full-resolution UI details.</em>
+                    </p>
+                </div>
+
+                <!-- MODULE A: Screens 01 - 04 (Core Reasoning & Diff Flow) -->
+                <div class="strata-module-header">
+                    <h4 class="text-white text-xl fw-bold font-Syne m-0">Module A — Core Workspace &amp; Diff Verification</h4>
+                    <span class="strata-module-tag">Screens 01 – 04</span>
+                </div>
+
+                <div class="row g-4 mb-12">
+                    <!-- Screen 01 (Full-Width Hero Screen) -->
+                    <div class="col-12">
+                        <article class="strata-screen-card" data-screen-index="0" data-screen-title="01 / Empty-State Reasoning Dashboard">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen1.png" alt="01 - Strata Empty-State Reasoning Dashboard">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 01 / 14</span>
+                                    <h5 class="strata-screen-title">Empty-State Reasoning Dashboard</h5>
+                                    <p class="strata-screen-desc">Focused entry canvas pairing the centered model tier pill (<code>Strata · 2.5 Pro</code>), three high-frequency engineering workflow starters (<code>/analyze</code>, <code>/debug</code>, <code>/docs</code>), and a multi-line prompt dock with explicit context controls.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Screen 02 (Full-Width Split View Feature) -->
+                    <div class="col-12">
+                        <article class="strata-screen-card" data-screen-index="1" data-screen-title="02 / Active Chat & Split-Screen Unified Diff Inspector">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen2.png" alt="02 - Active Chat and Split-Screen Code Diff Inspector">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 02 / 14</span>
+                                    <h5 class="strata-screen-title">Active Chat &amp; Split-Screen Unified Diff Inspector</h5>
+                                    <p class="strata-screen-desc">Dual-pane workspace keeping architectural explanation on the left while isolating multi-file unified diffs (<code>middleware.ts</code>, <code>session.ts</code>) in a dedicated 48%-width right inspector with syntax highlighting and one-click patch controls.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Screen 03 -->
+                    <div class="col-12 col-md-6">
+                        <article class="strata-screen-card" data-screen-index="2" data-screen-title="03 / Live Reasoning Trace & Dependency Traversal">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen3.png" alt="03 - Collapsible Monospace Reasoning Trace">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 03 / 14</span>
+                                    <h5 class="strata-screen-title">Live Reasoning Trace &amp; Dependency Traversal</h5>
+                                    <p class="strata-screen-desc">Collapsible monospace execution log exposing exactly which files were read and how middleware dependencies were traced—building trust without cluttering the final answer.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Screen 04 -->
+                    <div class="col-12 col-md-6">
+                        <article class="strata-screen-card" data-screen-index="3" data-screen-title="04 / Patch Applied & Verification State">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen4.png" alt="04 - Applied Code Diff Confirmation State">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 04 / 14</span>
+                                    <h5 class="strata-screen-title">Patch Applied &amp; Verification State</h5>
+                                    <p class="strata-screen-desc">Deterministic post-action state transitioning the primary CTA to <code>Applied ✓</code> alongside copy confirmation and rollback affordances to prevent accidental double-writes.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- MODULE B: Screens 05 - 08 (Context Injection & Keyboard Velocity) -->
+                <div class="strata-module-header">
+                    <h4 class="text-white text-xl fw-bold font-Syne m-0">Module B — Context Scoping &amp; Keyboard-First Controls</h4>
+                    <span class="strata-module-tag">Screens 05 – 08</span>
+                </div>
+
+                <div class="row g-4 mb-12">
+                    <!-- Screen 05 -->
+                    <div class="col-12 col-md-6">
+                        <article class="strata-screen-card" data-screen-index="4" data-screen-title="05 / Global Command Palette (⌘K)">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen5.png" alt="05 - Global Command Palette Modal">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 05 / 14</span>
+                                    <h5 class="strata-screen-title">Global Command Palette (<code>⌘K</code>)</h5>
+                                    <p class="strata-screen-desc">Centered keyboard-driven launcher enabling instant navigation across views, active repository switching, and slash-command execution without touching the mouse.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Screen 06 -->
+                    <div class="col-12 col-md-6">
+                        <article class="strata-screen-card" data-screen-index="5" data-screen-title="06 / @ Context File & Schema Picker">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen6.png" alt="06 - @ Context File Picker Popover">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 06 / 14</span>
+                                    <h5 class="strata-screen-title"><code>@ Context</code> File &amp; Schema Picker</h5>
+                                    <p class="strata-screen-desc">Typeahead file-scoping menu triggered via <code>@</code> or the dock pill, pinning exact files (<code>prisma/schema.prisma</code>, <code>pool.ts</code>) as removable monospace chips inside the prompt container.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Screen 07 -->
+                    <div class="col-12 col-md-6">
+                        <article class="strata-screen-card" data-screen-index="6" data-screen-title="07 / Inline Slash-Command Autocomplete (/)">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen7.png" alt="07 - Slash Command Autocomplete Menu">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 07 / 14</span>
+                                    <h5 class="strata-screen-title">Inline Slash-Command Autocomplete (<code>/</code>)</h5>
+                                    <p class="strata-screen-desc">Contextual command menu surfacing structured system prompts (<code>/analyze</code>, <code>/debug</code>, <code>/docs</code>, <code>/refactor</code>) directly above the caret as the developer types.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Screen 08 -->
+                    <div class="col-12 col-md-6">
+                        <article class="strata-screen-card" data-screen-index="7" data-screen-title="08 / Live Terminal Context Drawer & Log Attachment">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen8.png" alt="08 - Terminal Context Drawer and Log Attachment">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 08 / 14</span>
+                                    <h5 class="strata-screen-title"><code>&gt;_ Terminal</code> Context Drawer &amp; Log Attachment</h5>
+                                    <p class="strata-screen-desc">Expandable terminal output bar anchored above the prompt dock, streaming recent build/test failures with one-click <em>Insert into Prompt</em> and log file chip attachment (<code>stacktrace.log</code>).</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- MODULE C: Screens 09 - 14 (Navigation Views, Reuse & Governance) -->
+                <div class="strata-module-header">
+                    <h4 class="text-white text-xl fw-bold font-Syne m-0">Module C — Multi-Repo Governance, History &amp; System Views</h4>
+                    <span class="strata-module-tag">Screens 09 – 14</span>
+                </div>
+
+                <div class="row g-4 mb-12">
+                    <!-- Screen 09 -->
+                    <div class="col-12 col-md-6">
+                        <article class="strata-screen-card" data-screen-index="8" data-screen-title="09 / Slide-Over Engineering History Drawer">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen9.png" alt="09 - Slide-Over Chat History Drawer">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 09 / 14</span>
+                                    <h5 class="strata-screen-title">Slide-Over Session History Drawer</h5>
+                                    <p class="strata-screen-desc"><code>260px</code> contextual drawer preserving canvas width until invoked, featuring instant keyword filtering and date-grouped debugging threads that restore full diff state on click.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Screen 10 -->
+                    <div class="col-12 col-md-6">
+                        <article class="strata-screen-card" data-screen-index="9" data-screen-title="10 / Indexed Repositories & Context Scope Hub">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen10.png" alt="10 - Indexed Repositories Management View">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 10 / 14</span>
+                                    <h5 class="strata-screen-title">Indexed Repositories &amp; Context Scope Hub</h5>
+                                    <p class="strata-screen-desc">Centralized multi-repo dashboard (<code>api-gateway</code>, <code>web-client</code>, <code>worker-queue</code>) displaying active Git branches, vector-index freshness, file counts, and per-repo context toggles.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Screen 11 -->
+                    <div class="col-12 col-md-6">
+                        <article class="strata-screen-card" data-screen-index="10" data-screen-title="11 / Reusable Snippets & Slash Workflows">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen11.png" alt="11 - Snippets and Slash Commands View">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 11 / 14</span>
+                                    <h5 class="strata-screen-title">Reusable Snippets &amp; Slash Workflows</h5>
+                                    <p class="strata-screen-desc">Filterable prompt and architecture snippet library allowing teams to standardize PR audits, OpenAPI spec generation, and migration playbooks with one-click <em>Run in Chat</em> triggers.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Screen 12 -->
+                    <div class="col-12 col-md-6">
+                        <article class="strata-screen-card" data-screen-index="11" data-screen-title="12 / Reasoning Tier & Model Selector">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen12.png" alt="12 - Model Selector Dropdown Menu">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 12 / 14</span>
+                                    <h5 class="strata-screen-title">Reasoning Tier &amp; Model Selector</h5>
+                                    <p class="strata-screen-desc">Transparent trade-off menu switching between <code>Strata · 2.5 Pro</code> (architectural reasoning), <code>2.5 Fast</code> (low-latency inline edits), and <code>Deep Audit</code> (cross-repo trace).</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Screen 13 -->
+                    <div class="col-12 col-md-6">
+                        <article class="strata-screen-card" data-screen-index="12" data-screen-title="13 / Workspace, Indexing & API Key Settings">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen13.png" alt="13 - Workspace and Indexing Settings View">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 13 / 14</span>
+                                    <h5 class="strata-screen-title">Workspace, Indexing &amp; API Key Settings</h5>
+                                    <p class="strata-screen-desc">Structured configuration surface covering reasoning effort defaults, codebase exclusion rules, custom keybindings, and encrypted BYOK API key management.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Screen 14 -->
+                    <div class="col-12 col-md-6">
+                        <article class="strata-screen-card" data-screen-index="13" data-screen-title="14 / Developer Profile & Context Quota Telemetry">
+                            <div class="strata-screen-media">
+                                <img src="../assets/images/blog-details/stratascreen14.png" alt="14 - Developer Profile and Usage Quota Popover">
+                            </div>
+                            <div class="strata-screen-meta">
+                                <div>
+                                    <span class="strata-screen-index">SCREEN 14 / 14</span>
+                                    <h5 class="strata-screen-title">Developer Profile &amp; Context Quota Telemetry</h5>
+                                    <p class="strata-screen-desc">Compact account popover anchored to the bottom-left avatar, surfacing real-time monthly token utilization, active workspace tier, and keyboard shortcut cheat sheets without leaving the canvas.</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1">
+
+                    <!-- 8. Design Iteration & Validation -->
+                    <h3 class="text-white text-32 fw-bold font-Syne leading-10 mb-4">8. Key Design Iterations &amp; Trade-Offs</h3>
+                    <p class="paragraph mb-8">
+                        Early explorations used a persistent <code>260px</code> left history sidebar—standard in ChatGPT and Claude. However, once the right-hand unified code diff inspector opened on a <code>1440px</code> laptop viewport, horizontal line lengths inside diffs wrapped prematurely at 65 characters. Collapsing primary navigation into a <code>56px</code> icon rail and converting History into an on-demand slide-over drawer reclaimed <code>204px</code> of horizontal code real estate, allowing full 100-character TypeScript lines to render cleanly without horizontal scrolling.
+                    </p>
+
+                    <!-- 9. Interactive Engineering & Handoff Readiness -->
+                    <h3 class="text-white text-32 fw-bold font-Syne leading-10 mb-4">9. Code-Backed Prototyping &amp; System Architecture</h3>
+                    <p class="paragraph mb-8">
+                        Bridging product design and front-end engineering, I validated Strata directly in a live React + TypeScript environment alongside Figma component specs. Every surface maps 1:1 to semantic CSS variables, reusable SVG icon primitives, deterministic state hooks (empty state ➔ streaming trace ➔ split diff ➔ applied patch), and real keyboard listeners for <code>⌘K</code>, <code>@</code>, and <code>/</code> triggers—eliminating ambiguity between static mockups and production DOM behavior.
+                    </p>
+
+                    <!-- 10. Architectural Outcomes -->
+                    <h3 class="text-white text-32 fw-bold font-Syne leading-10 mb-4">10. Design &amp; System Highlights</h3>
+                    <div class="row g-4 mb-10">
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <div class="strata-metric-card">
+                                <span class="strata-metric-label">Screen Coverage</span>
+                                <div class="strata-metric-value">14 Screens</div>
+                                <p class="strata-screen-desc">Complete end-to-end state coverage across chat, diffs, modals, and repo governance.</p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <div class="strata-metric-card">
+                                <span class="strata-metric-label">Viewport Gain</span>
+                                <div class="strata-metric-value">+204 px</div>
+                                <p class="strata-screen-desc">Horizontal diff space recovered via the 56px rail + slide-over history architecture.</p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <div class="strata-metric-card">
+                                <span class="strata-metric-label">Accessibility</span>
+                                <div class="strata-metric-value">WCAG AA</div>
+                                <p class="strata-screen-desc">4-tier dark luminance ramp (#0D0D0D–#1C1C20) calibrated for zero eye strain.</p>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <div class="strata-metric-card">
+                                <span class="strata-metric-label">Prototype Fidelity</span>
+                                <div class="strata-metric-value">React + TS</div>
+                                <p class="strata-screen-desc">Interactive keyboard shortcuts, live context pills, and functional state routing.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 11. Conclusion and Key Takeaways -->
+                    <h3 class="text-white text-32 fw-bold font-Syne leading-10 mb-4">11. Reflection &amp; Takeaways</h3>
+                    <p class="paragraph">
+                        Designing Strata reinforced a critical shift in 2026 AI product design: the chat box is no longer the entire product—it is merely the command orchestrator. When designing AI tools for technical domain experts, trust and velocity come from making invisible model context visible, keeping primary artifacts (like multi-file diffs) in dedicated inspection panes, and sweating every pixel of typographic and border hierarchy.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+        <!-- Case Study Details Section End -->
+
+        <!-- Fullscreen Screen Lightbox Modal -->
+        <div id="strataLightbox" class="strata-lightbox" role="dialog" aria-modal="true" aria-label="Screen preview">
+            <div class="strata-lightbox-inner">
+                <div class="strata-lightbox-bar">
+                    <span id="strataLightboxTitle" class="font-mono-code text-white text-sm">01 / Empty-State Reasoning Dashboard</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" id="strataPrevBtn" class="strata-lightbox-btn" aria-label="Previous screen">← Prev</button>
+                        <button type="button" id="strataNextBtn" class="strata-lightbox-btn" aria-label="Next screen">Next →</button>
+                        <button type="button" id="strataCloseBtn" class="strata-lightbox-btn" aria-label="Close preview">ESC ✕</button>
+                    </div>
+                </div>
+                <div class="strata-lightbox-body">
+                    <img id="strataLightboxImg" src="" alt="Full resolution screen preview">
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Start -->
+        <footer id="footer" class="footer bg-black">
+            <div class="container">
+                <div class="overflow-x-hidden" data-aos="flip-down" data-aos-delay="300">
+                    <div class="footer-grid">
+                        <div class="pt-12">
+                            <h3 class="section-title text-warning mb-0">Let’s work together</h3>
+                            <div class="d-flex flex-wrap align-items-center mt-10">
+                                <span class="text-xl fw-bold font-Syne text-white">Open to Full-Time &amp; Freelance Remote · Any Time Zone</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column justify-content-between service-contact-card-footer">
+                            <h3 class="text-xl fw-bold font-Syne text-white">Looking for a product designer who ships?</h3>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="text-2xl fw-bold font-Syne leading-none text-warning">hello@yehya.site</p>
+                                <a href="mailto:hello@yehya.site" class="text-white animate-arrow-up">
+                                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M11.6667 28.3334L28.3334 11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M11.6667 11.6667H28.3334V28.3334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column justify-content-between service-contact-card-footer">
+                            <h3 class="text-xl fw-bold font-Syne text-white">Want to discuss an opportunity directly?</h3>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <p class="text-2xl fw-bold font-Syne leading-none text-warning">+961 70 701 178</p>
+                                <a href="tel:+96170701178" class="text-white animate-arrow-up">
+                                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M11.6667 28.3334L28.3334 11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M11.6667 11.6667H28.3334V28.3334" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <br><br>
+
+                    <div class="pt-6 copyright">
+                        <div class="row">
+                            <div class="col-12 col-sm-8 order-last order-sm-first">
+                                <p class="text-white text-lg fw-normal font-sans leading-7">©2026 Yehya Moustafa, All Rights Reserved</p>
+                            </div>
+                            <div class="col-12 col-sm-4 order-first order-sm-last">
+                                <div class="d-flex justify-content-end mb-2 mb-sm-0">
+                                    <a id="scrollUp" class="d-flex flex-wrap align-items-center gap-2" href="#" aria-label="scroll up">
+                                        <span class="text-white text-lg fw-normal font-sans leading-7 transition-all">Back to Top</span>
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12 19V5" stroke="#00ffb3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            <path d="M19 12L12 5L5 12" stroke="#00ffb3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </footer>
+        <!-- Footer End -->
+    </div>
+
+    <!-- JS Vendor, Plugins & Activation Script Files -->
+    <script src="../assets/js/vendor/modernizr-3.11.7.min.js"></script>
+    <script src="../assets/js/vendor/jquery-3.6.0.min.js"></script>
+    <script src="../assets/js/vendor/jquery-migrate-3.3.2.min.js"></script>
+    <script src="../assets/js/vendor/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/plugins/aos.js"></script>
+    <script src="../assets/js/main.js"></script>
+
+    <!-- Strata 14-Screen Lightbox Script -->
+    <script>
+        (function () {
+            const cards = Array.from(document.querySelectorAll('.strata-screen-card'));
+            const lightbox = document.getElementById('strataLightbox');
+            const lbImg = document.getElementById('strataLightboxImg');
+            const lbTitle = document.getElementById('strataLightboxTitle');
+            const prevBtn = document.getElementById('strataPrevBtn');
+            const nextBtn = document.getElementById('strataNextBtn');
+            const closeBtn = document.getElementById('strataCloseBtn');
+            let activeIndex = 0;
+
+            function openScreen(index) {
+                activeIndex = (index + cards.length) % cards.length;
+                const card = cards[activeIndex];
+                const img = card.querySelector('img');
+                lbImg.src = img.getAttribute('src');
+                lbImg.alt = img.getAttribute('alt') || '';
+                lbTitle.textContent = card.getAttribute('data-screen-title') || '';
+                lightbox.classList.add('is-open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('is-open');
+                document.body.style.overflow = '';
+            }
+
+            cards.forEach((card, idx) => {
+                card.addEventListener('click', () => openScreen(idx));
+            });
+
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openScreen(activeIndex - 1);
+            });
+
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openScreen(activeIndex + 1);
+            });
+
+            closeBtn.addEventListener('click', closeLightbox);
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('is-open')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') openScreen(activeIndex - 1);
+                if (e.key === 'ArrowRight') openScreen(activeIndex + 1);
+            });
+        })();
+    </script>
+</body>
+
+</html>
